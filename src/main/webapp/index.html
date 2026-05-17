@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exploração de Servlets HTTP</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; color: #333; }
+        h1, h2 { color: #2c3e50; }
+        .section { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        a { color: #3498db; text-decoration: none; font-weight: bold; }
+        a:hover { text-decoration: underline; }
+        form { display: flex; flex-direction: column; max-width: 400px; }
+        label { margin-top: 10px; font-weight: bold; }
+        input, textarea { padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; }
+        button { margin-top: 15px; padding: 10px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <h1>Exercício: Explorando Métodos HTTP com Servlets</h1>
+
+    <div class="section">
+        <h2>Servlet 1 - Análise de Cabeçalhos (GET)</h2>
+        <p>Exibe os cabeçalhos enviados pelo navegador, IP do usuário e versão do HTTP.</p>
+        <a href="headers">Testar GET /headers</a>
+    </div>
+
+    <div class="section">
+        <h2>Servlet 2 - Manipulação de Corpo de Requisição (POST)</h2>
+        <p>Preencha o formulário abaixo para enviar os dados para o servlet.</p>
+        <form action="request-body" method="POST">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+            
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="mensagem">Mensagem:</label>
+            <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+            
+            <button type="submit">Enviar POST /request-body</button>
+        </form>
+    </div>
+
+    <div class="section">
+        <h2>Servlet 3 - Controle de Sessão e Cookies (GET)</h2>
+        <p>Armazena e lê um cookie para identificar o usuário.</p>
+        <a href="session">Testar GET /session</a>
+    </div>
+
+    <div class="section">
+        <h2>Servlet 4 - Testes com Status HTTP (GET)</h2>
+        <p>Responde com diferentes códigos de status informados na URL.</p>
+        <ul>
+            <li><a href="status?code=200">Testar Status 200 OK</a></li>
+            <li><a href="status?code=404">Testar Status 404 Not Found</a></li>
+            <li><a href="status?code=500">Testar Status 500 Internal Error</a></li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Servlet 5 - Métodos Suportados (OPTIONS)</h2>
+        <p>Exibe os métodos HTTP suportados pelo servidor. <br>
+           <em>(Nota: Para testar OPTIONS adequadamente, é recomendado usar o Postman, cURL ou Inspecionar Elementos -> Fetch/XHR do navegador, mas você também pode forçar via Javascript)</em></p>
+        <button onclick="testOptions()">Testar OPTIONS /methods via JavaScript</button>
+        <pre id="options-result" style="background:#eee; padding:10px; margin-top:10px; display:none;"></pre>
+        
+        <script>
+            function testOptions() {
+                fetch('methods', { method: 'OPTIONS' })
+                .then(response => {
+                    const allow = response.headers.get('Allow');
+                    const resultPre = document.getElementById('options-result');
+                    resultPre.style.display = 'block';
+                    resultPre.textContent = 'Status da Resposta: ' + response.status + '\nCabeçalho "Allow": ' + allow;
+                })
+                .catch(err => alert('Erro ao testar OPTIONS: ' + err));
+            }
+        </script>
+    </div>
+</body>
+</html>
